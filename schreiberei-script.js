@@ -1,13 +1,75 @@
+// Page language from <html lang>: schreiberei.html is German, schreiberei-en.html English
+const LANG = document.documentElement.lang === 'de' ? 'de' : 'en';
+
+// All visible script text per language
+const TEXT = {
+    en: {
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June',
+                 'July', 'August', 'September', 'October', 'November', 'December'],
+        city: 'Munich',
+        formatDate: (dayName, day, monthName, timeStr) => `${dayName}, ${monthName} ${day}, ${timeStr}, Munich`,
+        closure: reopen => 'Creative break — we\u2019re back on ' + reopen + '.',
+        closedSunday: 'Closed today. Tomorrow too. Back on Tuesday.',
+        closedMonday: 'Closed today. Back tomorrow from 5 p.m.',
+        open: 'We\u2019re here. Come on in.',
+        closedSaturday: 'Still closed. Saturdays from 1 p.m.',
+        closedWeekday: 'Still closed. Back from 5 p.m.',
+        market: 'We\u2019re buying up the market right now.',
+        prep: 'The chopping has already started in the kitchen.',
+        team: 'The team is trickling in.',
+        soon: 'Almost time.',
+        titles: {
+            '#reserve': 'Reserve — Bar Tatar',
+            '#menu': 'Menu — Bar Tatar',
+            '#origin': 'Story — Bar Tatar',
+            '#events': 'Events — Bar Tatar',
+            '#gift': 'Voucher — Bar Tatar',
+            '#contact': 'Contact — Bar Tatar',
+            '#newsletter': 'Newsletter — Bar Tatar',
+            '#impressum': 'Legal Notice — Bar Tatar',
+            '#datenschutz': 'Privacy Policy — Bar Tatar'
+        },
+        defaultTitle: 'Bar Tatar — Tatar & Drinks at Schreiberei Munich'
+    },
+    de: {
+        days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+        months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+                 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+        city: 'München',
+        formatDate: (dayName, day, monthName, timeStr) => `${dayName}, ${day}. ${monthName}, ${timeStr}, München`,
+        closure: reopen => 'Kreativpause — wir sind ab dem ' + reopen + ' wieder da.',
+        closedSunday: 'Ruhetag. Morgen auch. Ab Dienstag wieder.',
+        closedMonday: 'Ruhetag. Morgen ab 17 Uhr wieder da.',
+        open: 'Wir sind da. Kommt vorbei.',
+        closedSaturday: 'Noch geschlossen. Samstags ab 13 Uhr.',
+        closedWeekday: 'Noch geschlossen. Ab 17 Uhr wieder.',
+        market: 'Der Markt wird gerade leergeräumt.',
+        prep: 'In der Küche wird schon geschnippelt.',
+        team: 'Das Team trudelt ein.',
+        soon: 'Gleich geht\u2019s los.',
+        titles: {
+            '#reserve': 'Reservieren — Bar Tatar',
+            '#menu': 'Speisekarte — Bar Tatar',
+            '#origin': 'Story — Bar Tatar',
+            '#events': 'Events — Bar Tatar',
+            '#gift': 'Gutschein — Bar Tatar',
+            '#contact': 'Kontakt — Bar Tatar',
+            '#newsletter': 'Newsletter — Bar Tatar',
+            '#impressum': 'Impressum — Bar Tatar',
+            '#datenschutz': 'Datenschutz — Bar Tatar'
+        },
+        defaultTitle: 'Bar Tatar — Tatar & Drinks in der Schreiberei München'
+    }
+};
+const T = TEXT[LANG];
+
 // Dynamic Date/Time Display — same as Tohru
 function updateDateTime() {
     const now = new Date();
 
-    const days = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-    const dayName = days[now.getDay()];
-
-    const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
-                    'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-    const monthName = months[now.getMonth()];
+    const dayName = T.days[now.getDay()];
+    const monthName = T.months[now.getMonth()];
     const day = now.getDate();
 
     const h = now.getHours().toString().padStart(2, '0');
@@ -15,7 +77,7 @@ function updateDateTime() {
     const s = now.getSeconds().toString().padStart(2, '0');
     const wrapDigits = str => str.split('').map(ch => /\d/.test(ch) ? `<span class="digit">${ch}</span>` : ch).join('');
     const timeStr = wrapDigits(h) + ':' + wrapDigits(m) + ':' + wrapDigits(s);
-    const dateTimeString = `${dayName}, ${day}. ${monthName}, ${timeStr}, München`;
+    const dateTimeString = T.formatDate(dayName, day, monthName, timeStr);
 
     const display = document.getElementById('datetime-display');
     if (display) {
@@ -48,11 +110,11 @@ function updateCountdown() {
 
     // Closure periods — creative breaks of Bar Tatar only
     // (Tohru's closures live in script.js; Bar Tatar stays open when Tohru is closed)
-    // Format: { start: new Date(YYYY, M-1, D), end: new Date(YYYY, M-1, D), reopen: 'D. Monat' }
+    // Format: { start: new Date(YYYY, M-1, D), end: new Date(YYYY, M-1, D), reopen: { de: 'D. Monat', en: 'Month D' } }
     const closures = [];
     for (const c of closures) {
         if (now >= c.start && now < new Date(c.end.getTime() + 86400000)) {
-            setStatus(countdownDisplay, '<span>Kreativpause — wir sind ab dem ' + c.reopen + ' wieder da.</span>');
+            setStatus(countdownDisplay, '<span>' + T.closure(typeof c.reopen === 'object' ? c.reopen[LANG] : c.reopen) + '</span>');
             return;
         }
     }
@@ -61,9 +123,9 @@ function updateCountdown() {
     if (day === 0 || day === 1) {
         // Different message depending on day
         if (day === 0) {
-            setStatus(countdownDisplay, '<span>Ruhetag. Morgen auch. Ab Dienstag wieder.</span>');
+            setStatus(countdownDisplay, '<span>' + T.closedSunday + '</span>');
         } else {
-            setStatus(countdownDisplay, '<span>Ruhetag. Morgen ab 17 Uhr wieder da.</span>');
+            setStatus(countdownDisplay, '<span>' + T.closedMonday + '</span>');
         }
         return;
     }
@@ -71,32 +133,32 @@ function updateCountdown() {
     // Saturday (6): opens at 13:00
     if (day === 6) {
         if (time >= 13 || time < 1) {
-            setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>Wir sind da. Kommt vorbei.</span></div>');
+            setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
         } else if (time >= 1 && time < 10) {
-            setStatus(countdownDisplay, '<span>Noch geschlossen. Samstags ab 13 Uhr.</span>');
+            setStatus(countdownDisplay, '<span>' + T.closedSaturday + '</span>');
         } else if (time >= 10 && time < 11) {
-            setStatus(countdownDisplay, '<span>Der Markt wird gerade leergeräumt.</span>');
+            setStatus(countdownDisplay, '<span>' + T.market + '</span>');
         } else if (time >= 11 && time < 12.5) {
-            setStatus(countdownDisplay, '<span>In der Küche wird schon geschnippelt.</span>');
+            setStatus(countdownDisplay, '<span>' + T.prep + '</span>');
         } else if (time >= 12.5 && time < 13) {
-            setStatus(countdownDisplay, '<span>Gleich geht\u2019s los.</span>');
+            setStatus(countdownDisplay, '<span>' + T.soon + '</span>');
         }
         return;
     }
 
     // Tuesday (2) – Friday (5): opens at 17:00
     if (time >= 17 || time < 1) {
-        setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>Wir sind da. Kommt vorbei.</span></div>');
+        setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
     } else if (time >= 1 && time < 10) {
-        setStatus(countdownDisplay, '<span>Noch geschlossen. Ab 17 Uhr wieder.</span>');
+        setStatus(countdownDisplay, '<span>' + T.closedWeekday + '</span>');
     } else if (time >= 10 && time < 13) {
-        setStatus(countdownDisplay, '<span>Der Markt wird gerade leergeräumt.</span>');
+        setStatus(countdownDisplay, '<span>' + T.market + '</span>');
     } else if (time >= 13 && time < 16) {
-        setStatus(countdownDisplay, '<span>In der Küche wird schon geschnippelt.</span>');
+        setStatus(countdownDisplay, '<span>' + T.prep + '</span>');
     } else if (time >= 16 && time < 16.75) {
-        setStatus(countdownDisplay, '<span>Das Team trudelt ein.</span>');
+        setStatus(countdownDisplay, '<span>' + T.team + '</span>');
     } else if (time >= 16.75 && time < 17) {
-        setStatus(countdownDisplay, '<span>Gleich geht\u2019s los.</span>');
+        setStatus(countdownDisplay, '<span>' + T.soon + '</span>');
     }
 }
 
@@ -135,18 +197,7 @@ function handlePageNavigation() {
     const isPageSection = hash && (hash === '#reserve' || hash === '#menu' || hash === '#events' || hash === '#origin' || hash === '#gift' || hash === '#contact' || hash === '#newsletter' || hash === '#impressum' || hash === '#datenschutz');
 
     // Update document title based on active section
-    var sectionTitles = {
-        '#reserve': 'Reservieren — Bar Tatar',
-        '#menu': 'Speisekarte — Bar Tatar',
-        '#origin': 'Story — Bar Tatar',
-        '#events': 'Events — Bar Tatar',
-        '#gift': 'Gutschein — Bar Tatar',
-        '#contact': 'Kontakt — Bar Tatar',
-        '#newsletter': 'Newsletter — Bar Tatar',
-        '#impressum': 'Impressum — Bar Tatar',
-        '#datenschutz': 'Datenschutz — Bar Tatar'
-    };
-    document.title = sectionTitles[hash] || 'Bar Tatar — Tatar & Drinks in der Schreiberei München';
+    document.title = T.titles[hash] || T.defaultTitle;
 
     const initialLoad = isInitialLoad;
     isInitialLoad = false;
@@ -352,4 +403,18 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initHeroSlider);
 } else {
     initHeroSlider();
+}
+
+// Language link in the footer: keeps the open section (/bar-tatar#menu -> /bar-tatar/en#menu)
+// and remembers the choice in a cookie, so the automatic language redirect
+// in vercel.json (by browser language) follows the visitor's own choice
+const langLink = document.querySelector('.lang-link');
+if (langLink) {
+    const langBase = langLink.getAttribute('href');
+    const syncLangLink = () => langLink.setAttribute('href', langBase + window.location.hash);
+    syncLangLink();
+    window.addEventListener('hashchange', syncLangLink);
+    langLink.addEventListener('click', () => {
+        document.cookie = 'lang=' + langLink.hreflang + '; path=/; max-age=31536000; SameSite=Lax';
+    });
 }

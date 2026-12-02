@@ -1,19 +1,86 @@
+// Page language from <html lang>; all visible strings come from TEXT
+const LANG = document.documentElement.lang === 'de' ? 'de' : 'en';
+const TEXT = {
+    en: {
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June',
+                 'July', 'August', 'September', 'October', 'November', 'December'],
+        city: 'Munich',
+        formatDate: (dayName, day, monthName, timeStr) => `${dayName}, ${monthName} ${day}, ${timeStr}, Munich`,
+        creativeBreak: (reopen) => 'Creative break — we reopen on ' + reopen + '.',
+        lunchStarts: 'Lunch service starts at 12:30 p.m.',
+        lunchUnderway: 'Lunch service is underway.',
+        kitchenResting: 'The kitchen is resting.',
+        reopenMonday: 'We reopen on Monday evening.',
+        reopenTuesday: 'We reopen on Tuesday evening.',
+        dinnerUnderway: 'Dinner service is underway.',
+        sourcing: 'Sourcing the finest ingredients.',
+        preparing: 'Preparing for tonight\'s service.',
+        familyMeal: 'The team is gathering for family meal.',
+        finalPrep: 'Final preparations before service.',
+        windingDown: 'Winding down for the evening.',
+        titles: {
+            '#reserve': 'Reserve a Table — Tohru',
+            '#menu': 'Menu — Tohru',
+            '#origin': 'Origin — Tohru',
+            '#events': 'Events — Tohru',
+            '#gift': 'Gift Voucher — Tohru',
+            '#contact': 'Contact — Tohru',
+            '#newsletter': 'Newsletter — Tohru',
+            '#impressum': 'Legal Notice — Tohru',
+            '#datenschutz': 'Privacy Policy — Tohru'
+        },
+        defaultTitle: 'Tohru — 3-starred Michelin Restaurant in Munich by Tohru Nakamura'
+    },
+    de: {
+        days: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+        months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+                 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+        city: 'München',
+        formatDate: (dayName, day, monthName, timeStr) => `${dayName}, ${day}. ${monthName}, ${timeStr}, München`,
+        creativeBreak: (reopen) => 'Kreativpause — wir sind ab dem ' + reopen + ' wieder für Sie da.',
+        lunchStarts: 'Der Mittagsservice beginnt um 12:30 Uhr.',
+        lunchUnderway: 'Der Mittagsservice läuft.',
+        kitchenResting: 'Die Küche ruht.',
+        reopenMonday: 'Ab Montagabend sind wir wieder für Sie da.',
+        reopenTuesday: 'Ab Dienstagabend sind wir wieder für Sie da.',
+        dinnerUnderway: 'Der Abendservice läuft.',
+        sourcing: 'Wir besorgen die besten Zutaten.',
+        preparing: 'Wir bereiten den heutigen Abend vor.',
+        familyMeal: 'Das Team trifft sich zum gemeinsamen Essen.',
+        finalPrep: 'Letzte Vorbereitungen vor dem Service.',
+        windingDown: 'Der Abend klingt aus.',
+        titles: {
+            '#reserve': 'Tisch reservieren — Tohru',
+            '#menu': 'Menü — Tohru',
+            '#origin': 'Ursprung — Tohru',
+            '#events': 'Events — Tohru',
+            '#gift': 'Gutschein — Tohru',
+            '#contact': 'Kontakt — Tohru',
+            '#newsletter': 'Newsletter — Tohru',
+            '#impressum': 'Impressum — Tohru',
+            '#datenschutz': 'Datenschutz — Tohru'
+        },
+        defaultTitle: 'Tohru — Drei-Sterne-Restaurant in München von Tohru Nakamura'
+    }
+};
+const T = TEXT[LANG];
+// closures may carry { en, de } texts
+const pickLang = (v) => (v && typeof v === 'object') ? v[LANG] : v;
+
 // Dynamic Date/Time Display
 function updateDateTime() {
     const now = new Date();
     
     // Get day name
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const dayName = days[now.getDay()];
+    const dayName = T.days[now.getDay()];
     
     // Get month name and day
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 
-                    'July', 'August', 'September', 'October', 'November', 'December'];
-    const monthName = months[now.getMonth()];
+    const monthName = T.months[now.getMonth()];
     const day = now.getDate();
     
     const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ':' + now.getSeconds().toString().padStart(2, '0');
-    const dateTimeString = `${dayName}, ${monthName} ${day}, ${timeStr}, Munich`;
+    const dateTimeString = T.formatDate(dayName, day, monthName, timeStr);
     
     const display = document.getElementById('datetime-display');
     if (display) {
@@ -44,13 +111,16 @@ function updateCountdown() {
     const todayKey = dateKey(now);
     const tomorrowKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
 
-    // Closure periods — creative breaks and holidays (optional custom message)
+    // Closure periods — creative breaks and holidays (optional custom message, { en, de })
     const closures = [
-        { start: new Date(2026, 11, 24), end: new Date(2026, 11, 27), message: 'With our families for the holidays — we reopen on December 28.' }
+        { start: new Date(2026, 11, 24), end: new Date(2026, 11, 27), message: {
+            en: 'With our families for the holidays — we reopen on December 28.',
+            de: 'Über die Feiertage bei unseren Familien — ab dem 28. Dezember sind wir wieder für Sie da.'
+        } }
     ];
     for (const c of closures) {
         if (now >= c.start && now < new Date(c.end.getTime() + 86400000)) {
-            setStatus(countdownDisplay, '<span>' + (c.message || 'Creative break — we reopen on ' + c.reopen + '.') + '</span>');
+            setStatus(countdownDisplay, '<span>' + (pickLang(c.message) || T.creativeBreak(pickLang(c.reopen))) + '</span>');
             return;
         }
     }
@@ -61,36 +131,36 @@ function updateCountdown() {
 
     if (lunchDays.includes(todayKey)) {
         if (time < 12.5) {
-            setStatus(countdownDisplay, '<span>Lunch service starts at 12:30 p.m.</span>');
+            setStatus(countdownDisplay, '<span>' + T.lunchStarts + '</span>');
         } else if (time < 16) {
-            setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>Lunch service is underway.</span></div>');
+            setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.lunchUnderway + '</span></div>');
         } else {
-            setStatus(countdownDisplay, '<span>The kitchen is resting.</span>');
+            setStatus(countdownDisplay, '<span>' + T.kitchenResting + '</span>');
         }
         return;
     }
 
     // Sunday (0) or Monday (1): closed all day, unless it is an extra open day
     if ((day === 0 || day === 1) && !extraOpenDays.includes(todayKey)) {
-        setStatus(countdownDisplay, extraOpenDays.includes(tomorrowKey) ? '<span>We reopen on Monday evening.</span>' : '<span>We reopen on Tuesday evening.</span>');
+        setStatus(countdownDisplay, '<span>' + (extraOpenDays.includes(tomorrowKey) ? T.reopenMonday : T.reopenTuesday) + '</span>');
         return;
     }
 
     // Tuesday (2) - Saturday (6): schedule based on time
     if (time >= 19 && time < 23) {
-        setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>Dinner service is underway.</span></div>');
+        setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.dinnerUnderway + '</span></div>');
     } else if (time >= 1 && time < 9) {
-        setStatus(countdownDisplay, '<span>The kitchen is resting.</span>');
+        setStatus(countdownDisplay, '<span>' + T.kitchenResting + '</span>');
     } else if (time >= 9 && time < 13) {
-        setStatus(countdownDisplay, '<span>Sourcing the finest ingredients.</span>');
+        setStatus(countdownDisplay, '<span>' + T.sourcing + '</span>');
     } else if (time >= 13 && time < 18) {
-        setStatus(countdownDisplay, '<span>Preparing for tonight\'s service.</span>');
+        setStatus(countdownDisplay, '<span>' + T.preparing + '</span>');
     } else if (time >= 18 && time < 18.75) {
-        setStatus(countdownDisplay, '<span>The team is gathering for family meal.</span>');
+        setStatus(countdownDisplay, '<span>' + T.familyMeal + '</span>');
     } else if (time >= 18.75 && time < 19) {
-        setStatus(countdownDisplay, '<span>Final preparations before service.</span>');
+        setStatus(countdownDisplay, '<span>' + T.finalPrep + '</span>');
     } else if (time >= 23 || time < 1) {
-        setStatus(countdownDisplay, '<span>Winding down for the evening.</span>');
+        setStatus(countdownDisplay, '<span>' + T.windingDown + '</span>');
     }
 }
 
@@ -137,18 +207,7 @@ function handlePageNavigation() {
     const isPageSection = hash && (hash === '#reserve' || hash === '#menu' || hash === '#events' || hash === '#origin' || hash === '#gift' || hash === '#contact' || hash === '#newsletter' || hash === '#impressum' || hash === '#datenschutz');
 
     // Update document title based on active section
-    var sectionTitles = {
-        '#reserve': 'Reserve a Table — Tohru',
-        '#menu': 'Menu — Tohru',
-        '#origin': 'Origin — Tohru',
-        '#events': 'Events — Tohru',
-        '#gift': 'Gift Voucher — Tohru',
-        '#contact': 'Contact — Tohru',
-        '#newsletter': 'Newsletter — Tohru',
-        '#impressum': 'Legal Notice — Tohru',
-        '#datenschutz': 'Privacy Policy — Tohru'
-    };
-    document.title = sectionTitles[hash] || 'Tohru — 3-starred Michelin Restaurant in Munich by Tohru Nakamura';
+    document.title = T.titles[hash] || T.defaultTitle;
 
     const initialLoad = isInitialLoad;
     isInitialLoad = false;
@@ -432,3 +491,17 @@ if (document.readyState === 'loading') {
         }
     });
 })();
+
+// Language link in the footer: keeps the open section (/tohru#menu -> /tohru/de#menu)
+// and remembers the choice in a cookie, so the automatic language redirect
+// in vercel.json (by browser language) follows the visitor's own choice
+const langLink = document.querySelector('.lang-link');
+if (langLink) {
+    const langBase = langLink.getAttribute('href');
+    const syncLangLink = () => langLink.setAttribute('href', langBase + window.location.hash);
+    syncLangLink();
+    window.addEventListener('hashchange', syncLangLink);
+    langLink.addEventListener('click', () => {
+        document.cookie = 'lang=' + langLink.hreflang + '; path=/; max-age=31536000; SameSite=Lax';
+    });
+}

@@ -9,11 +9,33 @@ Kein Build-Schritt. Push auf `main` = Deploy. Kommunikation mit Smail auf Deutsc
 |--------------|--------------------|--------------------------|-------------------------|----------|
 | `/`          | `index.html`       | `landing-styles.css`     | –                       | DE       |
 | `/tohru`     | `tohru.html`       | `styles.css`             | `script.js`             | EN       |
+| `/tohru/de`  | `tohru-de.html`    | `styles.css`             | `script.js`             | DE (Sie) |
 | `/bar-tatar` | `schreiberei.html` | `schreiberei-styles.css` | `schreiberei-script.js` | DE (Du)  |
+| `/bar-tatar/en` | `schreiberei-en.html` | `schreiberei-styles.css` | `schreiberei-script.js` | EN |
 
-Rewrites/Redirects in `vercel.json`. Beide Unterseiten sind Single-Page-Apps mit Hash-Navigation
+Rewrites/Redirects in `vercel.json`. Die Restaurantseiten sind Single-Page-Apps mit Hash-Navigation
 (`#reserve`, `#menu`, `#events`, `#origin`, `#gift`, `#contact`, `#newsletter`, `#impressum`, `#datenschutz`).
-Impressum und Datenschutz stehen als Abschnitte in beiden HTML-Dateien (Tohru EN, Bar Tatar DE).
+Impressum und Datenschutz stehen als Abschnitte in allen vier HTML-Dateien, jeweils in der Sprache der Seite.
+
+## Zwei Sprachen je Restaurant
+
+- **Jede Inhaltsänderung geht in beide Sprachfassungen**: Karte, Preise, Zeiten, Events, Team, Rechtstexte.
+  Tohru: `tohru.html` + `tohru-de.html`. Bar Tatar: `schreiberei.html` + `schreiberei-en.html`.
+- Der Sprachlink steht als drittes Element in der `.home-footer` aller vier Dateien (`a.lang-link`), immer
+  mit dem Namen der anderen Sprache: `English` auf deutschen, `Deutsch` auf englischen Seiten. Kein eigenes CSS,
+  er erbt `.home-footer a`. Das JS hängt den offenen Abschnitt an den Link und setzt beim Klick das Cookie `lang`.
+- **Sprach-Vorauswahl** steht in `vercel.json` (die ersten vier Redirects, 307): `/tohru` geht bei deutscher
+  Browsersprache nach `/tohru/de`, `/bar-tatar` bei jeder anderen Browsersprache nach `/bar-tatar/en`.
+  Das Cookie `lang` (gesetzt durch den Sprachlink, 12 Monate) hat Vorrang. Crawler ohne `Accept-Language`
+  bekommen die Standardfassung. Lokal greifen diese Regeln nicht, nur auf Vercel prüfbar.
+- Das Cookie `lang` steht im Datenschutz unter „5. Cookies" (alle vier Dateien). Bei Änderungen dort mitziehen.
+- Die zweite Sprachfassung liegt eine Ebene tiefer (`/tohru/de`, `/bar-tatar/en`). Dort alle Pfade mit
+  führendem `/` schreiben (`/styles.css`, `/images/…`). Kein `<base>`, das bricht die Hash-Links.
+- Texte aus dem JS (Datumszeile, Ticker, Seitentitel) stehen in der Tabelle `TEXT` am Anfang von `script.js`
+  und `schreiberei-script.js`, je Sprache ein Block. Die Seite wählt über `<html lang>`.
+- `hreflang` (de, en, x-default) steht im `<head>` aller vier Dateien. Neue Seiten auch in `sitemap.xml` eintragen.
+- Lokal gibt es keine Rewrites: die zweite Fassung unter `/tohru-de.html` bzw. `/schreiberei-en.html` öffnen.
+- Spec: `docs/2026-12-02-language-switch.md` (lokal, `*.md` ist in `.gitignore`).
 
 ## Feste Regeln
 
@@ -35,7 +57,9 @@ Impressum und Datenschutz stehen als Abschnitte in beiden HTML-Dateien (Tohru EN
 2. HTML anpassen:
    - Bar Tatar: `#menu` in `schreiberei.html`, Kategorien Starters, Tatar Collection, Specials,
      Oysters, Sides, Brot. Struktur `.menu-item` > `.menu-item-header` (name/price) + `.menu-item-desc`.
-   - Tohru: `.menu-course-list` in `tohru.html` (englische Karte), dazu `.menu-price`.
+   - Tohru: `.menu-course-list` in `tohru.html` (englische Karte) und `tohru-de.html` (deutsche Karte,
+     aus `Menu-Tohru-DE.pdf`), dazu `.menu-price`.
+   - Bar Tatar zusätzlich in `schreiberei-en.html`: Gerichtnamen bleiben, Beschreibungen übersetzen.
 3. PDF ersetzen: `Menu-BarTatar.pdf` bzw. `Menu-Tohru-EN.pdf` + `Menu-Tohru-DE.pdf`.
 4. PDF-Titel (Browser-Tab) setzen:
    - `Menu-BarTatar.pdf` → `Speisekarte — Bar Tatar`
@@ -64,12 +88,13 @@ Impressum und Datenschutz stehen als Abschnitte in beiden HTML-Dateien (Tohru EN
 ## Schließzeiten / Ticker
 
 - Status-Ticker (`#countdown-display`) in `script.js` und `schreiberei-script.js`, Array `closures`
-  in `updateCountdown()`. **Schließzeiten gelten pro Restaurant:** Tohru-Kreativpausen nur in
-  `script.js` + Liste unter „Closures" in `tohru.html` (`#reserve`). Bar Tatar hat dann geöffnet,
+  in `updateCountdown()`. Texte in `closures` (`message`, `reopen`) je Sprache angeben: `{ en: '…', de: '…' }`.
+  **Schließzeiten gelten pro Restaurant:** Tohru-Kreativpausen nur in
+  `script.js` + Liste unter „Closures" in `tohru.html` und `tohru-de.html` (`#reserve`). Bar Tatar hat dann geöffnet,
   `schreiberei-script.js` nur anpassen, wenn Bar Tatar selbst schließt.
 - Öffnungszeiten: Tohru Di–Sa ab 19 Uhr. Bar Tatar Di–Fr 17–01, Sa 13–01, So/Mo zu.
 - Sonderzeiten (Feiertage, Jahreswechsel) stehen bei Tohru an vier Stellen: Ticker in `script.js`
-  (`closures`, `extraOpenDays`, `lunchDays`), Block „Holiday Hours" in `tohru.html` (`#reserve`),
+  (`closures`, `extraOpenDays`, `lunchDays`), Block „Holiday Hours" in `tohru.html` und `tohru-de.html` (`#reserve`),
   `specialOpeningHoursSpecification` im JSON-LD von `tohru.html` und Abschnitt „Year-end hours" in `llms.txt`.
   Nach Ablauf alle vier wieder entfernen.
 

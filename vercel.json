@@ -6,11 +6,45 @@
       "destination": "/tohru.html"
     },
     {
+      "source": "/tohru/de",
+      "destination": "/tohru-de.html"
+    },
+    {
       "source": "/bar-tatar",
       "destination": "/schreiberei.html"
+    },
+    {
+      "source": "/bar-tatar/en",
+      "destination": "/schreiberei-en.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/tohru",
+      "has": [{ "type": "cookie", "key": "lang", "value": "de" }],
+      "destination": "/tohru/de",
+      "permanent": false
+    },
+    {
+      "source": "/tohru",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^de.*" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/tohru/de",
+      "permanent": false
+    },
+    {
+      "source": "/bar-tatar",
+      "has": [{ "type": "cookie", "key": "lang", "value": "en" }],
+      "destination": "/bar-tatar/en",
+      "permanent": false
+    },
+    {
+      "source": "/bar-tatar",
+      "has": [{ "type": "header", "key": "accept-language", "value": "^([^d]|d[^e]).*" }],
+      "missing": [{ "type": "cookie", "key": "lang" }],
+      "destination": "/bar-tatar/en",
+      "permanent": false
+    },
     {
       "source": "/impressum",
       "destination": "/bar-tatar#impressum",
@@ -49,6 +83,16 @@
     {
       "source": "/schreiberei.html",
       "destination": "/bar-tatar",
+      "permanent": true
+    },
+    {
+      "source": "/tohru-de.html",
+      "destination": "/tohru/de",
+      "permanent": true
+    },
+    {
+      "source": "/schreiberei-en.html",
+      "destination": "/bar-tatar/en",
       "permanent": true
     },
     {
