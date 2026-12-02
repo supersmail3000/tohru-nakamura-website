@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/tohru",
@@ -41,8 +42,98 @@
       "permanent": true
     },
     {
+      "source": "/tohru.html",
+      "destination": "/tohru",
+      "permanent": true
+    },
+    {
+      "source": "/schreiberei.html",
+      "destination": "/bar-tatar",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/(menu|menu-schreiberei)",
+      "destination": "/bar-tatar#menu",
+      "permanent": true
+    },
+    {
+      "source": "/reservierungen",
+      "destination": "/bar-tatar#reserve",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt",
+      "destination": "/bar-tatar#contact",
+      "permanent": true
+    },
+    {
+      "source": "/gutscheine",
+      "destination": "/bar-tatar#gift",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutzerklaerung",
+      "destination": "/bar-tatar#datenschutz",
+      "permanent": true
+    },
+    {
+      "source": "/(bartatar-popup|bar-tatar-inspired-by-tohru-nakamura-ein-popup-der-schreiberei|popup-bar-tatar-geht-in-die-verlaengerung|motto-bar-tatar-und-sweets-schreiberei-auch-nachmittags-geoeffnet)",
+      "destination": "/bar-tatar",
+      "permanent": true
+    },
+    {
+      "source": "/(events|kochkurse)",
+      "destination": "/tohru#events",
+      "permanent": true
+    },
+    {
+      "source": "/team-tohru",
+      "destination": "/tohru#origin",
+      "permanent": true
+    },
+    {
+      "source": "/(silvester-reservierung|silvester-abend-bei-tohru)",
+      "destination": "/tohru#reserve",
+      "permanent": true
+    },
+    {
+      "source": "/(guide-michelin-zeichnet-tohru-mit-zwei-sternen-aus|neues-people-pairing-bei-tohru-in-der-schreiberei|tohru-in-der-schreiberei-.*)",
+      "destination": "/tohru",
+      "permanent": true
+    },
+    {
+      "source": "/(team|location|nachhaltigkeit|join-our-team|pressemitteilung|hygienekonzept|oeffnungszeiten_feiertage|david-lindner|fabian-post|marc-uebelherr|max-haussmann|stephan-fobo|tom-heeg)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/(frohes-neues-jahr|food-meets-fashion|das-neu-besetzte-quartett|das-kulinarische-double-feature-in-munchens-altestem-burgerhaus|neue-offnungszeiten-in-der-schreiberei|paula-rappengluck-unser-fehlendes-puzzleteil|paula-rappenglueck-unser-fehlendes-puzzleteil|ab-dem-01-12-2022-taeglich-ab-17-uhr-in-der-schreiberei|leidenschaftliche-gastgeber-bitten-zu-tisch-die-schreiberei-vergroessert-sich-auf-drei-ebenen|reservierungen-bis-ende-april-ab-sofort-moeglich|unsere-terrasse-hat-fur-sie-geoffnet)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/en",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/(events|kochkurse)",
+      "destination": "/tohru#events",
+      "permanent": true
+    },
+    {
+      "source": "/en/gutscheine",
+      "destination": "/tohru#gift",
+      "permanent": true
+    },
+    {
+      "source": "/en/(silvester-reservierung|guide-michelin-zeichnet-tohru-mit-zwei-sternen-aus|neues-people-pairing-bei-tohru-in-der-schreiberei|tohru-in-der-schreiberei-.*)",
+      "destination": "/tohru",
       "permanent": true
     },
     {
