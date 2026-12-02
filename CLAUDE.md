@@ -24,10 +24,12 @@ Impressum und Datenschutz stehen als Abschnitte in allen vier HTML-Dateien, jewe
 - Der Sprachlink steht als drittes Element in der `.home-footer` aller vier Dateien (`a.lang-link`), immer
   mit dem Namen der anderen Sprache: `English` auf deutschen, `Deutsch` auf englischen Seiten. Kein eigenes CSS,
   er erbt `.home-footer a`. Das JS hängt den offenen Abschnitt an den Link und setzt beim Klick das Cookie `lang`.
-- **Sprach-Vorauswahl** steht in `vercel.json` (die ersten vier Redirects, 307): `/tohru` geht bei deutscher
-  Browsersprache nach `/tohru/de`, `/bar-tatar` bei jeder anderen Browsersprache nach `/bar-tatar/en`.
-  Das Cookie `lang` (gesetzt durch den Sprachlink, 12 Monate) hat Vorrang. Crawler ohne `Accept-Language`
-  bekommen die Standardfassung. Lokal greifen diese Regeln nicht, nur auf Vercel prüfbar.
+- **Sprach-Vorauswahl nur bei Bar Tatar**, in `vercel.json` (die ersten zwei Redirects, 307): `/bar-tatar` geht
+  bei jeder nicht-deutschen Browsersprache nach `/bar-tatar/en`. Das Cookie `lang` (gesetzt durch den Sprachlink,
+  12 Monate) hat Vorrang. Crawler ohne `Accept-Language` bekommen die Standardfassung. Lokal greifen diese
+  Regeln nicht, nur auf Vercel prüfbar.
+- **`/tohru` bleibt immer Englisch** (Smail, 2026-12-02): keine Weiterleitung, weder nach Browsersprache noch
+  nach Cookie. Deutsch gibt es dort nur über den Link `Deutsch` in der Fußzeile. Nicht wieder einbauen.
 - Das Cookie `lang` steht im Datenschutz unter „5. Cookies" (alle vier Dateien). Bei Änderungen dort mitziehen.
 - Die zweite Sprachfassung liegt eine Ebene tiefer (`/tohru/de`, `/bar-tatar/en`). Dort alle Pfade mit
   führendem `/` schreiben (`/styles.css`, `/images/…`). Kein `<base>`, das bricht die Hash-Links.

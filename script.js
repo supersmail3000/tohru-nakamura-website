@@ -494,7 +494,7 @@ if (document.readyState === 'loading') {
 
 // Language link in the footer: keeps the open section (/tohru#menu -> /tohru/de#menu)
 // and remembers the choice in a cookie, so the automatic language redirect
-// in vercel.json (by browser language) follows the visitor's own choice
+// in vercel.json (Bar Tatar only, /tohru always stays English) follows the visitor's own choice
 const langLink = document.querySelector('.lang-link');
 if (langLink) {
     const langBase = langLink.getAttribute('href');
