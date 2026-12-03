@@ -1300,12 +1300,15 @@ a.button-outline:hover {
         content: '';
         position: fixed;
         inset: 0;
+        /* First layer fades into the flat page colour at both edges: iOS Safari paints the
+           strips behind the status bar and the toolbar in the body colour, never the image. */
         background-image:
+            linear-gradient(to bottom, #c6b47b 0, rgba(198, 180, 123, 0) 96px, rgba(198, 180, 123, 0) calc(100% - 120px), #c6b47b 100%),
             linear-gradient(rgba(198, 180, 123, 0.82), rgba(198, 180, 123, 0.82)),
             url('images/hero-5-blur.jpg');
-        background-size: cover, cover;
-        background-position: center, center;
-        background-repeat: no-repeat, no-repeat;
+        background-size: cover, cover, cover;
+        background-position: center, center, center;
+        background-repeat: no-repeat, no-repeat, no-repeat;
         z-index: -1;
         pointer-events: none;
     }
