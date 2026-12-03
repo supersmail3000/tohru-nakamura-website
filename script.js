@@ -142,6 +142,18 @@ function updateCountdown() {
     const extraOpenDays = ['2026-12-21', '2026-12-28'];
     const lunchDays = ['2026-12-23', '2026-12-31'];
 
+    // The hour after midnight belongs to the dinner service of the evening before, if there was one:
+    // Tuesday to Saturday or an extra open day, no lunch day, no closure
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    const yesterdayKey = dateKey(yesterday);
+    const lateNight = time < 1 && (yesterday.getDay() >= 2 || extraOpenDays.includes(yesterdayKey))
+        && !lunchDays.includes(yesterdayKey)
+        && !closures.some(c => yesterday >= c.start && yesterday <= c.end);
+    if (lateNight) {
+        setStatus(countdownDisplay, '<span>' + T.windingDown + '</span>');
+        return;
+    }
+
     if (lunchDays.includes(todayKey)) {
         if (time < 12.5) {
             setStatus(countdownDisplay, '<span>' + T.lunchStarts + '</span>');
@@ -162,7 +174,7 @@ function updateCountdown() {
     // Tuesday (2) - Saturday (6): schedule based on time
     if (time >= 19 && time < 23) {
         setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.dinnerUnderway + '</span></div>');
-    } else if (time >= 1 && time < 9) {
+    } else if (time < 9) {
         setStatus(countdownDisplay, '<span>' + T.kitchenResting + '</span>');
     } else if (time >= 9 && time < 13) {
         setStatus(countdownDisplay, '<span>' + T.sourcing + '</span>');
@@ -172,7 +184,7 @@ function updateCountdown() {
         setStatus(countdownDisplay, '<span>' + T.familyMeal + '</span>');
     } else if (time >= 18.75 && time < 19) {
         setStatus(countdownDisplay, '<span>' + T.finalPrep + '</span>');
-    } else if (time >= 23 || time < 1) {
+    } else if (time >= 23) {
         setStatus(countdownDisplay, '<span>' + T.windingDown + '</span>');
     }
 }

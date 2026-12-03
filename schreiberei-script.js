@@ -157,8 +157,15 @@ function updateCountdown() {
     const todayKey = dateKey(now);
     const yesterdayKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
     const tomorrowKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-    // The hour after midnight belongs to the evening before — not after a special day, those close by midnight
-    const lateNight = time < 1 && !specialHours[yesterdayKey];
+    // The hour after midnight belongs to the evening before, if the bar was open then:
+    // a regular Tuesday to Saturday, no special day (those close by midnight), no closure
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    const lateNight = time < 1 && yesterday.getDay() >= 2 && !specialHours[yesterdayKey]
+        && !closures.some(c => yesterday >= c.start && yesterday <= c.end);
+    if (lateNight) {
+        setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
+        return;
+    }
 
     const special = specialHours[todayKey];
     if (special) {
@@ -207,9 +214,9 @@ function updateCountdown() {
 
     // Saturday (6): opens at 13:00
     if (day === 6) {
-        if (time >= 13 || time < 1) {
+        if (time >= 13) {
             setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
-        } else if (time >= 1 && time < 10) {
+        } else if (time < 10) {
             setStatus(countdownDisplay, '<span>' + T.closedSaturday + '</span>');
         } else if (time >= 10 && time < 11) {
             setStatus(countdownDisplay, '<span>' + T.market + '</span>');
@@ -222,7 +229,7 @@ function updateCountdown() {
     }
 
     // Tuesday (2) – Friday (5): opens at 17:00
-    if (time >= 17 || lateNight) {
+    if (time >= 17) {
         setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
     } else if (time < 10) {
         setStatus(countdownDisplay, '<span>' + T.closedWeekday + '</span>');
