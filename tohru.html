@@ -9,7 +9,7 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon-tohru.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-tohru.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-tohru.png">
     <link rel="manifest" href="/manifest-tohru.webmanifest">
     <meta name="msapplication-TileColor" content="#0e0c0a">
     <link rel="canonical" href="https://www.schreiberei-muc.de/tohru">
@@ -145,7 +145,7 @@
     </script>
     
     <!-- Preload critical assets -->
-    <link rel="preload" href="images/hero-image.png" as="image">
+    <link rel="preload" href="images/hero-image.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="styles.css" as="style">
 
     <link rel="stylesheet" href="styles.css">
@@ -176,7 +176,7 @@
                     <p>Each evening, we welcome just 30 guests to ensure every detail is perfect. The experience takes about 3.5 hours.</p>
                 </div>
                 
-                <a href="https://www.opentable.de/r/tohru-fine-dining-reservations-munchen?restref=216039&lang=de-DE&ot_source=Restaurant%20website" target="_blank" rel="noopener noreferrer" class="reserve-button">Reserve a Table</a>
+                <a href="https://www.opentable.de/r/tohru-fine-dining-reservations-munchen?restref=216039&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener noreferrer" class="reserve-button">Reserve a Table</a>
 
                 <div class="reserve-section-block">
                     <h2>Special Occasions</h2>
@@ -198,7 +198,7 @@
                         <p>New reservations are released every Monday, three months in advance.</p>
                         <p>Due to varying table capacities, it is possible that tables for two people are no longer available, but tables for four people can still be booked. We thank you for your flexibility and ask for your understanding that our general conditions do not allow for any other arrangement.</p>
                         <p>Please indicate any food intolerances or allergies when making your reservation.</p>
-                        <p>If you cancel less than 48 hours prior to your reserved date, we reserve the right to charge a cancellation fee of 450€ per person. This also applies to no-shows despite a confirmed reservation.</p>
+                        <p>If you cancel less than 48 hours prior to your reserved date, we reserve the right to charge a cancellation fee of €450 per person. This also applies to no-shows despite a confirmed reservation.</p>
                     </div>
                 </div>
                 
@@ -301,7 +301,7 @@
                 </div>
 
                 <div class="menu-price">
-                    <p>Menu 380&euro;</p>
+                    <p>Menu &euro;380</p>
                 </div>
 
                 <div class="menu-buttons">
@@ -478,9 +478,7 @@
                     <p>Our Gift Vouchers are valid for the dining experience or upcoming events at our restaurant.</p>
                 </div>
                 
-                <div class="gift-widget">
-                    <script type="text/javascript" src="https://services.gastronovi.com/restaurants/138042/scripts/reservation" async></script>
-                </div>
+                <div class="gift-widget" data-widget-src="https://services.gastronovi.com/restaurants/138042/scripts/reservation"></div>
             </div>
         </div>
     </section>
@@ -884,11 +882,11 @@
                 
                 <!-- Hero Images Container with Clip Path -->
                 <div class="hero-images-container" role="region" aria-label="Restaurant image gallery">
-                    <img src="images/hero-image.png" alt="Tohru Restaurant Fine Dining" class="hero-image-slide active" data-slide="0" />
-                    <img src="images/hero-image-1.png" alt="Michelin Star Restaurant Interior" class="hero-image-slide" data-slide="1" />
-                    <img src="images/hero-image-2.png" alt="Japanese German Fine Dining" class="hero-image-slide" data-slide="2" />
-                    <img src="images/hero-image-3.png" alt="Carabinero with Yuzukosho" class="hero-image-slide" data-slide="3" />
-                    <img src="images/hero-image-4.png" alt="Chef's Table Premium Dining" class="hero-image-slide" data-slide="4" />
+                    <img src="images/hero-image.webp" fetchpriority="high" alt="Tohru Restaurant Fine Dining" class="hero-image-slide active" data-slide="0" />
+                    <img src="images/hero-image-1.webp" fetchpriority="low" alt="Michelin Star Restaurant Interior" class="hero-image-slide" data-slide="1" />
+                    <img src="images/hero-image-2.webp" fetchpriority="low" alt="Japanese German Fine Dining" class="hero-image-slide" data-slide="2" />
+                    <img src="images/hero-image-3.webp" fetchpriority="low" alt="Carabinero with Yuzukosho" class="hero-image-slide" data-slide="3" />
+                    <img src="images/hero-image-4.webp" fetchpriority="low" alt="Chef's Table Premium Dining" class="hero-image-slide" data-slide="4" />
                 </div>
                 
                 <img src="images/tohru-logo.svg" alt="Tohru" class="hero-logo" />

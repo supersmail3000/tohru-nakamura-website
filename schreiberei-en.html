@@ -15,12 +15,13 @@
 
     <!-- Favicon (Bar Tatar) -->
     <link rel="icon" type="image/svg+xml" href="/favicon-bt.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-bt.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-bt.png">
     <link rel="manifest" href="/manifest-bt.webmanifest">
     <meta name="msapplication-TileColor" content="#c6b47b">
 
     <!-- Preload critical assets -->
     <link rel="preload" href="/schreiberei-styles.css" as="style">
+    <link rel="preload" href="/images/hero-1.webp" as="image" type="image/webp" fetchpriority="high">
 
     <link rel="stylesheet" href="/schreiberei-styles.css">
 
@@ -134,7 +135,7 @@
                     <p>No dress code, no stress. Just good tatar, honest drinks and people who are glad to see you.</p>
                 </div>
 
-                <a href="https://www.opentable.de/r/schreiberei-reservations-munchen?restref=272529&lang=de-DE&ot_source=Restaurant%20website" target="_blank" rel="noopener noreferrer" class="reserve-button">Book now</a>
+                <a href="https://www.opentable.de/r/schreiberei-reservations-munchen?restref=272529&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener noreferrer" class="reserve-button">Book now</a>
 
                 <div class="reserve-section-block">
                     <h2>Opening Hours</h2>
@@ -496,7 +497,7 @@
                         <p>After the great city fire of 1327, the timber building here was replaced with stone. In 1550 the city bought the building and remodelled it. Quite a lot has happened since — but the walls are still standing. Today people cook, drink and eat well inside them. The right place for it for around 700 years.</p>
                     </div>
                     <div class="page-image arch-clipped">
-                        <img src="/images/hero-5.jpg" alt="Historic vaulted room of the Schreiberei at Burgstraße 5 in Munich" loading="lazy">
+                        <img src="/images/hero-5-full.webp" alt="Historic vaulted room of the Schreiberei at Burgstraße 5 in Munich" loading="lazy">
                     </div>
                 </div>
 
@@ -567,9 +568,7 @@
                     <p>Just pick an amount below and order straight online.</p>
                 </div>
 
-                <div class="gift-widget">
-                    <script type="text/javascript" src="https://services.gastronovi.com/restaurants/138042/scripts/reservation" async></script>
-                </div>
+                <div class="gift-widget" data-widget-src="https://services.gastronovi.com/restaurants/138042/scripts/reservation"></div>
             </div>
         </div>
     </section>
@@ -971,11 +970,11 @@
 
             <!-- Hero Images Container with Clip Path -->
             <div class="hero-images-container" role="region" aria-label="Bar Tatar image gallery">
-                <img src="/images/hero-1.jpg" alt="Bar Tatar at Schreiberei — tatar variations and cocktails in Munich" class="hero-image-slide active">
-                <img src="/images/hero-2.jpg" alt="Historic vaulted room of the Schreiberei on Burgstraße, Munich" class="hero-image-slide">
-                <img src="/images/hero-3.jpg" alt="Evening at Bar Tatar in Munich’s old town" class="hero-image-slide">
-                <img src="/images/hero-4.jpg" alt="Dining room of the Schreiberei looking onto the open kitchen" class="hero-image-slide">
-                <img src="/images/hero-5.jpg" alt="Cocktails and drinks at Bar Tatar Munich" class="hero-image-slide">
+                <img src="/images/hero-1.webp" fetchpriority="high" alt="Bar Tatar at Schreiberei — tatar variations and cocktails in Munich" class="hero-image-slide active">
+                <img src="/images/hero-2.webp" fetchpriority="low" alt="Historic vaulted room of the Schreiberei on Burgstraße, Munich" class="hero-image-slide">
+                <img src="/images/hero-3.webp" fetchpriority="low" alt="Evening at Bar Tatar in Munich’s old town" class="hero-image-slide">
+                <img src="/images/hero-4.webp" fetchpriority="low" alt="Dining room of the Schreiberei looking onto the open kitchen" class="hero-image-slide">
+                <img src="/images/hero-5.webp" fetchpriority="low" alt="Cocktails and drinks at Bar Tatar Munich" class="hero-image-slide">
             </div>
 
             <img src="/images/bar-tatar-logo-hero.svg" alt="Bar Tatar" class="hero-logo" />

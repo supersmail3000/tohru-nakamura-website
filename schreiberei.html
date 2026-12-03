@@ -15,12 +15,13 @@
 
     <!-- Favicon (Bar Tatar) -->
     <link rel="icon" type="image/svg+xml" href="/favicon-bt.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-bt.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-bt.png">
     <link rel="manifest" href="/manifest-bt.webmanifest">
     <meta name="msapplication-TileColor" content="#c6b47b">
 
     <!-- Preload critical assets -->
     <link rel="preload" href="schreiberei-styles.css" as="style">
+    <link rel="preload" href="images/hero-1.webp" as="image" type="image/webp" fetchpriority="high">
 
     <link rel="stylesheet" href="schreiberei-styles.css">
 
@@ -496,7 +497,7 @@
                         <p>Nach dem großen Stadtbrand von 1327 wurde hier der Holzbau durch Stein ersetzt. 1550 hat die Stadt das Gebäude erworben und umgebaut. Seitdem ist einiges passiert — aber die Mauern stehen noch. Heute wird in ihnen gekocht, getrunken und gut gegessen. Seit rund 700 Jahren der richtige Ort dafür.</p>
                     </div>
                     <div class="page-image arch-clipped">
-                        <img src="images/hero-5.jpg" alt="Historisches Gewölbe der Schreiberei an der Burgstraße 5 in München" loading="lazy">
+                        <img src="images/hero-5-full.webp" alt="Historisches Gewölbe der Schreiberei an der Burgstraße 5 in München" loading="lazy">
                     </div>
                 </div>
 
@@ -567,9 +568,7 @@
                     <p>Einfach unten Betrag auswählen und direkt online bestellen.</p>
                 </div>
 
-                <div class="gift-widget">
-                    <script type="text/javascript" src="https://services.gastronovi.com/restaurants/138042/scripts/reservation" async></script>
-                </div>
+                <div class="gift-widget" data-widget-src="https://services.gastronovi.com/restaurants/138042/scripts/reservation"></div>
             </div>
         </div>
     </section>
@@ -971,11 +970,11 @@
 
             <!-- Hero Images Container with Clip Path -->
             <div class="hero-images-container" role="region" aria-label="Bar Tatar Bildergalerie">
-                <img src="images/hero-1.jpg" alt="Bar Tatar in der Schreiberei — Tatar-Variationen und Cocktails in München" class="hero-image-slide active">
-                <img src="images/hero-2.jpg" alt="Historisches Gewölbe der Schreiberei an der Burgstraße München" class="hero-image-slide">
-                <img src="images/hero-3.jpg" alt="Abendstimmung in der Bar Tatar München Altstadt" class="hero-image-slide">
-                <img src="images/hero-4.jpg" alt="Gastraum der Schreiberei mit Blick auf die offene Küche" class="hero-image-slide">
-                <img src="images/hero-5.jpg" alt="Cocktails und Drinks an der Bar Tatar München" class="hero-image-slide">
+                <img src="images/hero-1.webp" fetchpriority="high" alt="Bar Tatar in der Schreiberei — Tatar-Variationen und Cocktails in München" class="hero-image-slide active">
+                <img src="images/hero-2.webp" fetchpriority="low" alt="Historisches Gewölbe der Schreiberei an der Burgstraße München" class="hero-image-slide">
+                <img src="images/hero-3.webp" fetchpriority="low" alt="Abendstimmung in der Bar Tatar München Altstadt" class="hero-image-slide">
+                <img src="images/hero-4.webp" fetchpriority="low" alt="Gastraum der Schreiberei mit Blick auf die offene Küche" class="hero-image-slide">
+                <img src="images/hero-5.webp" fetchpriority="low" alt="Cocktails und Drinks an der Bar Tatar München" class="hero-image-slide">
             </div>
 
             <img src="images/bar-tatar-logo-hero.svg" alt="Bar Tatar" class="hero-logo" />

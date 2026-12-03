@@ -9,7 +9,7 @@
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon-tohru.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-tohru.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-tohru.png">
     <link rel="manifest" href="/manifest-tohru.webmanifest">
     <meta name="msapplication-TileColor" content="#0e0c0a">
     <link rel="canonical" href="https://www.schreiberei-muc.de/tohru/de">
@@ -145,7 +145,7 @@
     </script>
     
     <!-- Preload critical assets -->
-    <link rel="preload" href="/images/hero-image.png" as="image">
+    <link rel="preload" href="/images/hero-image.webp" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="/styles.css" as="style">
 
     <link rel="stylesheet" href="/styles.css">
@@ -198,7 +198,7 @@
                         <p>Neue Reservierungen werden jeden Montag freigeschaltet, jeweils drei Monate im Voraus.</p>
                         <p>Aufgrund unterschiedlicher Tischgrößen kann es vorkommen, dass Tische für zwei Personen bereits vergeben, Tische für vier Personen aber noch buchbar sind. Wir danken Ihnen für Ihre Flexibilität und bitten um Ihr Verständnis, dass unsere Rahmenbedingungen keine andere Regelung zulassen.</p>
                         <p>Bitte teilen Sie uns Unverträglichkeiten oder Allergien bereits bei der Reservierung mit.</p>
-                        <p>Bei einer Stornierung weniger als 48 Stunden vor dem reservierten Termin behalten wir uns vor, eine Stornogebühr von 450€ pro Person zu berechnen. Dies gilt auch, wenn Sie trotz bestätigter Reservierung nicht erscheinen.</p>
+                        <p>Bei einer Stornierung weniger als 48 Stunden vor dem reservierten Termin behalten wir uns vor, eine Stornogebühr von 450&nbsp;€ pro Person zu berechnen. Dies gilt auch, wenn Sie trotz bestätigter Reservierung nicht erscheinen.</p>
                     </div>
                 </div>
 
@@ -301,7 +301,7 @@
                 </div>
 
                 <div class="menu-price">
-                    <p>Menü 380&euro;</p>
+                    <p>Menü 380&nbsp;&euro;</p>
                 </div>
 
                 <div class="menu-buttons">
@@ -478,9 +478,7 @@
                     <p>Unsere Gutscheine gelten für das Menü oder kommende Events in unserem Restaurant.</p>
                 </div>
 
-                <div class="gift-widget">
-                    <script type="text/javascript" src="https://services.gastronovi.com/restaurants/138042/scripts/reservation" async></script>
-                </div>
+                <div class="gift-widget" data-widget-src="https://services.gastronovi.com/restaurants/138042/scripts/reservation"></div>
             </div>
         </div>
     </section>
@@ -884,11 +882,11 @@
 
                 <!-- Hero Images Container with Clip Path -->
                 <div class="hero-images-container" role="region" aria-label="Bildergalerie des Restaurants">
-                    <img src="/images/hero-image.png" alt="Fine Dining im Restaurant Tohru" class="hero-image-slide active" data-slide="0" />
-                    <img src="/images/hero-image-1.png" alt="Innenraum des Sternerestaurants" class="hero-image-slide" data-slide="1" />
-                    <img src="/images/hero-image-2.png" alt="Japanisch-deutsches Fine Dining" class="hero-image-slide" data-slide="2" />
-                    <img src="/images/hero-image-3.png" alt="Carabinero mit Yuzukosho" class="hero-image-slide" data-slide="3" />
-                    <img src="/images/hero-image-4.png" alt="Chef's Table im Restaurant Tohru" class="hero-image-slide" data-slide="4" />
+                    <img src="/images/hero-image.webp" fetchpriority="high" alt="Fine Dining im Restaurant Tohru" class="hero-image-slide active" data-slide="0" />
+                    <img src="/images/hero-image-1.webp" fetchpriority="low" alt="Innenraum des Sternerestaurants" class="hero-image-slide" data-slide="1" />
+                    <img src="/images/hero-image-2.webp" fetchpriority="low" alt="Japanisch-deutsches Fine Dining" class="hero-image-slide" data-slide="2" />
+                    <img src="/images/hero-image-3.webp" fetchpriority="low" alt="Carabinero mit Yuzukosho" class="hero-image-slide" data-slide="3" />
+                    <img src="/images/hero-image-4.webp" fetchpriority="low" alt="Chef's Table im Restaurant Tohru" class="hero-image-slide" data-slide="4" />
                 </div>
 
                 <img src="/images/tohru-logo.svg" alt="Tohru" class="hero-logo" />

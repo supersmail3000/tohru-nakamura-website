@@ -110,6 +110,17 @@ Impressum und Datenschutz stehen als Abschnitte in allen vier HTML-Dateien, jewe
   Segmente `tohru` / `bartatar`. Formular-Handler inline am Ende der HTML-Dateien.
 - Gutschein: gastronovi-Widget, Script muss im Wrapper `<div class="gift-widget">` stehen
   (sonst schiebt dessen `margin:auto` das Widget im Flex-Layout nach unten).
+  Das Script steht nicht im HTML: `loadGiftWidget()` (beide JS-Dateien) hängt es erst beim Öffnen von `#gift`
+  in den Wrapper, die Adresse steht in `data-widget-src`. So sagt es auch der Datenschutz (Gutscheine).
+  Kein `<script>` zurück ins HTML setzen.
+- Uhr und Ticker laufen nach Münchner Zeit, nicht nach der Uhr des Geräts: `munichNow()` in beiden JS-Dateien.
+  Neue Zeitlogik immer darauf aufbauen, nie auf `new Date()` direkt.
+- Hero-Fotos sind WebP (`cwebp -q 80`, höchstens 1000 px hoch). Das erste Bild hat `fetchpriority="high"` und
+  ein `preload` im `<head>`, die übrigen `fetchpriority="low"`. Die alten PNG/JPG liegen noch in `images/`.
+- Cache (`vercel.json`): `/fonts/` ein Jahr, `/images/` eine Woche. Wer ein Bild ersetzt, gibt ihm einen neuen
+  Dateinamen, sonst sehen wiederkehrende Besucher bis zu einer Woche das alte. PDFs und HTML haben keinen Cache.
+- Touch-Icons für iOS: `apple-touch-icon.png`, `-tohru.png`, `-bt.png` (180 px, aus den Favicon-SVGs gerendert).
+- Preise im Fließtext: Englisch `€450`, Deutsch `450 €` (geschütztes Leerzeichen).
 - Abschnitts-Animationen laufen nur mit `.animate-in` (setzt das JS beim Öffnen).
   Einblend-Animationen dürfen `transform` nicht per `forwards` blockieren, wenn Hover `transform` nutzt
   (dann `fadeInUpTranslate` verwenden).

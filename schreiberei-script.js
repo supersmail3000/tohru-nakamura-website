@@ -64,9 +64,22 @@ const TEXT = {
 };
 const T = TEXT[LANG];
 
+// The restaurant's clock: date line and status always follow Munich time,
+// wherever the visitor's device is
+const MUNICH_CLOCK = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Berlin', hourCycle: 'h23',
+    year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', second: 'numeric'
+});
+function munichNow() {
+    const p = {};
+    MUNICH_CLOCK.formatToParts(new Date()).forEach(part => { p[part.type] = Number(part.value); });
+    return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+}
+
 // Dynamic Date/Time Display — same as Tohru
 function updateDateTime() {
-    const now = new Date();
+    const now = munichNow();
 
     const dayName = T.days[now.getDay()];
     const monthName = T.months[now.getMonth()];
@@ -99,7 +112,7 @@ function setStatus(el, html) {
 }
 
 function updateCountdown() {
-    const now = new Date();
+    const now = munichNow();
     const day = now.getDay(); // 0=Sun, 1=Mon, 2=Tue...6=Sat
     const hours = now.getHours();
     const minutes = now.getMinutes();
@@ -404,6 +417,22 @@ if (document.readyState === 'loading') {
 } else {
     initHeroSlider();
 }
+
+// Voucher widget (gastronovi): loaded only when the voucher section is opened,
+// so no connection to gastronovi is made on any other page view
+// (Datenschutz, "8. Gutscheine"). The script must sit inside .gift-widget.
+function loadGiftWidget() {
+    if (window.location.hash !== '#gift') return;
+    const holder = document.querySelector('.gift-widget[data-widget-src]');
+    if (!holder) return;
+    const widgetScript = document.createElement('script');
+    widgetScript.src = holder.dataset.widgetSrc;
+    widgetScript.async = true;
+    holder.removeAttribute('data-widget-src');
+    holder.appendChild(widgetScript);
+}
+loadGiftWidget();
+window.addEventListener('hashchange', loadGiftWidget);
 
 // Language link in the footer: keeps the open section (/bar-tatar#menu -> /bar-tatar/en#menu)
 // and remembers the choice in a cookie, so the automatic language redirect
