@@ -120,6 +120,11 @@ Impressum und Datenschutz stehen als Abschnitte in allen vier HTML-Dateien, jewe
   Kein `<script>` zurück ins HTML setzen.
 - Uhr und Ticker laufen nach Münchner Zeit, nicht nach der Uhr des Geräts: `munichNow()` in beiden JS-Dateien.
   Neue Zeitlogik immer darauf aufbauen, nie auf `new Date()` direkt.
+- Die Stunde nach Mitternacht gehört im Ticker zum Vorabend (`lateNight` in `updateCountdown()`, beide JS-Dateien):
+  Bar Tatar zeigt bis 1 Uhr „offen", Tohru „Der Abend klingt aus", aber nur, wenn am Vortag wirklich Service war
+  (kein Ruhetag, keine Schließzeit, kein Sondertag mit frühem Ende).
+- `404.html` im Root zeigt Vercel bei jeder unbekannten Adresse. Sie ist die Startseite ohne SEO-Angaben
+  (`noindex`), mit anderer Fußzeile. Alle Pfade dort mit führendem `/`. Ändert sich `index.html`, die 404 mitziehen.
 - Hero-Fotos sind WebP (`cwebp -q 80`, höchstens 1000 px hoch). Das erste Bild hat `fetchpriority="high"` und
   ein `preload` im `<head>`, die übrigen `fetchpriority="low"`. Die alten PNG/JPG liegen noch in `images/`.
 - Cache (`vercel.json`): `/fonts/` ein Jahr, `/images/` eine Woche. Wer ein Bild ersetzt, gibt ihm einen neuen
