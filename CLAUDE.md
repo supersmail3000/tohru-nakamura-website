@@ -99,6 +99,11 @@ Impressum und Datenschutz stehen als Abschnitte in allen vier HTML-Dateien, jewe
   (`closures`, `extraOpenDays`, `lunchDays`), Block „Holiday Hours" in `tohru.html` und `tohru-de.html` (`#reserve`),
   `specialOpeningHoursSpecification` im JSON-LD von `tohru.html` und Abschnitt „Year-end hours" in `llms.txt`.
   Nach Ablauf alle vier wieder entfernen.
+- Sonderzeiten bei Bar Tatar ebenfalls an vier Stellen: Ticker in `schreiberei-script.js` (`closures` mit `message`,
+  `specialHours` je Datum als `[öffnet, schließt]`), Block „Öffnungszeiten über die Feiertage" / „Holiday Hours" in
+  `schreiberei.html` und `schreiberei-en.html` (`#reserve`, direkt unter den Öffnungszeiten),
+  `specialOpeningHoursSpecification` im JSON-LD beider Dateien und „Year-end hours" unter Bar Tatar in `llms.txt`.
+  Nach Ablauf alle vier wieder entfernen.
 
 ## Team-Portraits (Tohru, `#origin`)
 

@@ -15,6 +15,8 @@ const TEXT = {
         open: 'We\u2019re here. Come on in.',
         closedSaturday: 'Still closed. Saturdays from 1 p.m.',
         closedWeekday: 'Still closed. Back from 5 p.m.',
+        closedUntil: h => 'Still closed. Back from ' + (h > 12 ? h - 12 : h) + ' p.m.',
+        closedToday: 'Closed for today.',
         market: 'We\u2019re buying up the market right now.',
         prep: 'The chopping has already started in the kitchen.',
         team: 'The team is trickling in.',
@@ -44,6 +46,8 @@ const TEXT = {
         open: 'Wir sind da. Kommt vorbei.',
         closedSaturday: 'Noch geschlossen. Samstags ab 13 Uhr.',
         closedWeekday: 'Noch geschlossen. Ab 17 Uhr wieder.',
+        closedUntil: h => 'Noch geschlossen. Ab ' + h + ' Uhr wieder.',
+        closedToday: 'Für heute geschlossen.',
         market: 'Der Markt wird gerade leergeräumt.',
         prep: 'In der Küche wird schon geschnippelt.',
         team: 'Das Team trudelt ein.',
@@ -121,22 +125,80 @@ function updateCountdown() {
     const countdownDisplay = document.getElementById('countdown-display');
     if (!countdownDisplay) return;
 
-    // Closure periods — creative breaks of Bar Tatar only
+    // Closure periods — creative breaks and holidays of Bar Tatar only
     // (Tohru's closures live in script.js; Bar Tatar stays open when Tohru is closed)
     // Format: { start: new Date(YYYY, M-1, D), end: new Date(YYYY, M-1, D), reopen: { de: 'D. Monat', en: 'Month D' } }
-    const closures = [];
+    // or, instead of reopen, a custom message: { de: '…', en: '…' }
+    const closures = [
+        { start: new Date(2026, 11, 24), end: new Date(2026, 11, 27), message: {
+            de: 'Über die Feiertage geschlossen. Ab dem 28. Dezember wieder da.',
+            en: 'Closed for the holidays. Back on December 28.'
+        } }
+    ];
     for (const c of closures) {
         if (now >= c.start && now < new Date(c.end.getTime() + 86400000)) {
-            setStatus(countdownDisplay, '<span>' + T.closure(typeof c.reopen === 'object' ? c.reopen[LANG] : c.reopen) + '</span>');
+            setStatus(countdownDisplay, '<span>' + (c.message ? c.message[LANG] : T.closure(typeof c.reopen === 'object' ? c.reopen[LANG] : c.reopen)) + '</span>');
             return;
         }
+    }
+
+    // Year-end 2026: special hours per date, [opens, closes] in hours (24 = midnight).
+    // Remove after 2026-12-31, together with the block in #reserve, the JSON-LD and llms.txt.
+    const specialHours = {
+        '2026-12-21': [17, 24],
+        '2026-12-22': [17, 24],
+        '2026-12-23': [13, 22],
+        '2026-12-28': [17, 24],
+        '2026-12-29': [17, 24],
+        '2026-12-30': [17, 24],
+        '2026-12-31': [13, 22]
+    };
+    const dateKey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const todayKey = dateKey(now);
+    const yesterdayKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+    const tomorrowKey = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    // The hour after midnight belongs to the evening before — not after a special day, those close by midnight
+    const lateNight = time < 1 && !specialHours[yesterdayKey];
+
+    const special = specialHours[todayKey];
+    if (special) {
+        const [opens, closes] = special;
+        if (time >= opens && time < closes) {
+            setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
+        } else if (time >= closes) {
+            setStatus(countdownDisplay, '<span>' + T.closedToday + '</span>');
+        } else if (time < 10) {
+            setStatus(countdownDisplay, '<span>' + T.closedUntil(opens) + '</span>');
+        } else if (opens === 13) {
+            // same rhythm as a Saturday
+            if (time < 11) {
+                setStatus(countdownDisplay, '<span>' + T.market + '</span>');
+            } else if (time < 12.5) {
+                setStatus(countdownDisplay, '<span>' + T.prep + '</span>');
+            } else {
+                setStatus(countdownDisplay, '<span>' + T.soon + '</span>');
+            }
+        } else {
+            // same rhythm as a weekday
+            if (time < 13) {
+                setStatus(countdownDisplay, '<span>' + T.market + '</span>');
+            } else if (time < 16) {
+                setStatus(countdownDisplay, '<span>' + T.prep + '</span>');
+            } else if (time < 16.75) {
+                setStatus(countdownDisplay, '<span>' + T.team + '</span>');
+            } else {
+                setStatus(countdownDisplay, '<span>' + T.soon + '</span>');
+            }
+        }
+        return;
     }
 
     // Sunday (0) or Monday (1): closed all day
     if (day === 0 || day === 1) {
         // Different message depending on day
         if (day === 0) {
-            setStatus(countdownDisplay, '<span>' + T.closedSunday + '</span>');
+            // Sunday before an extra open Monday: "back tomorrow from 5 p.m."
+            setStatus(countdownDisplay, '<span>' + (specialHours[tomorrowKey] ? T.closedMonday : T.closedSunday) + '</span>');
         } else {
             setStatus(countdownDisplay, '<span>' + T.closedMonday + '</span>');
         }
@@ -160,9 +222,9 @@ function updateCountdown() {
     }
 
     // Tuesday (2) – Friday (5): opens at 17:00
-    if (time >= 17 || time < 1) {
+    if (time >= 17 || lateNight) {
         setStatus(countdownDisplay, '<div class="open-status"><span class="open-dot"></span><span>' + T.open + '</span></div>');
-    } else if (time >= 1 && time < 10) {
+    } else if (time < 10) {
         setStatus(countdownDisplay, '<span>' + T.closedWeekday + '</span>');
     } else if (time >= 10 && time < 13) {
         setStatus(countdownDisplay, '<span>' + T.market + '</span>');
