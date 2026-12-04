@@ -52,34 +52,64 @@ Impressum und Datenschutz stehen als Abschnitte in allen vier HTML-Dateien, jewe
 - Tohru: Work Sans (300/400/500/600), lokal in `fonts/`
 - Bar Tatar: Orpheus Pro (`"orpheuspro"`, primär) + Work Sans (sekundär)
 
-## Speisekarte aktualisieren
+## Playbook: Karte kommt als PDF
 
-1. PDF lesen und mit dem HTML vergleichen: neue, entfernte und verschobene Gerichte, Preise,
-   Beschreibungen, Reihenfolge. Dem Nutzer die Änderungen kurz auflisten.
-2. HTML anpassen:
-   - Bar Tatar: `#menu` in `schreiberei.html`, Kategorien Starters, Tatar Collection, Specials,
-     Oysters, Sides, Brot. Struktur `.menu-item` > `.menu-item-header` (name/price) + `.menu-item-desc`.
-   - Tohru: `.menu-course-list` in `tohru.html` (englische Karte) und `tohru-de.html` (deutsche Karte,
-     aus `Menu-Tohru-DE.pdf`), dazu `.menu-price`.
-   - Bar Tatar zusätzlich in `schreiberei-en.html`: Gerichtnamen bleiben, Beschreibungen übersetzen.
-3. PDF ersetzen: `Menu-BarTatar.pdf` bzw. `Menu-Tohru-EN.pdf` + `Menu-Tohru-DE.pdf`.
-4. PDF-Titel (Browser-Tab) setzen:
+**Auslöser:** Smail schickt ein Karten-PDF, mit oder ohne „bitte updaten". Das ist der ganze Auftrag:
+alle Schritte ohne Rückfrage durchziehen, am Ende committen und berichten.
+
+1. **Restaurant erkennen.**
+   - Bar Tatar: eine Seite, deutsch, Kategorien Creations, Tatar Collection, Specials, Oysters, Sides, Brot.
+   - Tohru: Menüfolge mit einem Menüpreis, je ein PDF für Englisch und Deutsch. Kommt nur eines, beide
+     Sprachseiten trotzdem inhaltlich mitziehen und das fehlende PDF im Bericht als offen nennen.
+2. **PDF lesen**, als Text und als Bild: `pdftotext -layout` und vergrößerte Ausschnitte
+   (`pdftoppm -r 230 -png -x … -y … -W … -H …`). Die Bar-Tatar-Karte kommt aus Word über „Print To PDF":
+   als Text stehen dann nur die Gerichtnamen drin, Preise und Beschreibungen nur im Bild, und die 1 sieht
+   aus wie ein I. Zahlen immer am Ausschnitt ablesen.
+3. **Mit dem HTML vergleichen und eine Zieltabelle bauen** (Name, Preis, Beschreibung, je Sprache):
+   neue, entfernte und verschobene Gerichte, Preise, Beschreibungen, Reihenfolge, Kategorie-Überschriften.
+   - Reihenfolge auf der Seite: linke Spalte des PDFs, dann die rechte.
+   - Die Website bekommt die richtige Schreibweise, auch wenn das PDF einen Tippfehler hat (im Bericht nennen).
+     Bestehende Schreibweisen, die nicht Teil der Änderung sind, nicht anfassen.
+   - Englische Bar-Tatar-Seite: Gerichtnamen und Beschreibungen übersetzen, wie die Seite es schon tut
+     („Marinated Olives"). Eigennamen und Zutaten, die als Name stehen, bleiben (Tatar Royal, Piparras, Kama).
+4. **HTML anpassen, immer beide Sprachfassungen:**
+   - Bar Tatar: `#menu` in `schreiberei.html` und `schreiberei-en.html`.
+     Struktur `.menu-item` > `.menu-item-header` (name/price) + `.menu-item-desc`.
+   - Tohru: `.menu-course-list` in `tohru.html` (englische Karte) und `tohru-de.html` (deutsche Karte),
+     dazu `.menu-price`.
+   - Über 120 Zeilen: je Datei ein `impl`-Agent. Er bekommt die fertige Zieltabelle, nie das PDF.
+5. **PDF ersetzen und Titel (Browser-Tab) setzen:**
    - `Menu-BarTatar.pdf` → `Speisekarte — Bar Tatar`
    - `Menu-Tohru-EN.pdf` → `Menu Tohru — English`
    - `Menu-Tohru-DE.pdf` → `Menü Tohru — Deutsch`
 
    ```python
-   import pikepdf, shutil, tempfile
-   pdf = pikepdf.open(f)
-   with pdf.open_metadata() as m: m['dc:title'] = title
-   tmp = tempfile.NamedTemporaryFile(delete=False, suffix='.pdf').name
-   pdf.save(tmp); pdf.close(); shutil.move(tmp, f)   # nicht direkt überschreiben
+   # python3 -I settitle.py <quelle.pdf> <ziel.pdf> "<Titel>"   (Skript nicht neben das PDF legen)
+   import sys, site
+   sys.path.append(site.getusersitepackages())   # -I blendet die User-Pakete aus, dort liegt pypdf
+   from pypdf import PdfReader, PdfWriter
+   src, dst, title = sys.argv[1:4]
+   w = PdfWriter(clone_from=PdfReader(src))
+   w.add_metadata({'/Title': title})
+   with open(dst, 'wb') as fh: w.write(fh)       # neue Datei schreiben, dann ins Repo verschieben
    ```
-5. Der Tohru-Menüpreis steht zusätzlich im JSON-LD (`hasMenu.offers.price` im `<head>` von `tohru.html`)
-   und in `llms.txt`. Bei einer Preisänderung dort mitziehen.
-
-`pikepdf` ist lokal nicht installiert. Alternative mit `pypdf`:
-`PdfWriter(clone_from=PdfReader(f)).add_metadata({'/Title': title})`, dann schreiben und mit `pdfinfo` prüfen.
+   Kontrolle: `pdfinfo` zeigt den Titel, und ein `pdftoppm`-Bild von Quelle und Ziel ist identisch (`cmp`).
+6. **Mitziehen:**
+   - `sitemap.xml`: `lastmod` beider Sprachseiten auf heute.
+   - Tohru-Menüpreis: JSON-LD (`hasMenu.offers.price` im `<head>` von `tohru.html`) und `llms.txt`.
+   - `<head>`, JSON-LD und `llms.txt` nach Preisen und gestrichenen Gerichten durchsuchen.
+   - Geänderte Kategorienamen hier in Schritt 1 nachtragen.
+7. **Prüfen:**
+   - Gerichtliste beider Dateien (Name, Preis, Beschreibung je Kategorie) gegen die Zieltabelle.
+   - Struktur beider Sprachfassungen ist identisch (Menüblock ohne Textinhalt per `diff`).
+   - `git diff` zeigt nur den Menüblock, das PDF und die Stellen aus Schritt 6.
+   - Beide Seiten im Browser unter `#menu`: `python3 -m http.server`, zweite Fassung unter
+     `/schreiberei-en.html` bzw. `/tohru-de.html`.
+8. **Committen, ohne zu fragen** (Smail, 2026-12-04: „eine File kommt rein, du updatest alles und commitest").
+   Gilt nur für Karten-PDFs. Auf dem Branch, `feat: Bar Tatar menu <Datum>` bzw. `feat: Tohru menu <Datum>`.
+   Push und Merge nach `main` (= live) erst auf sein Wort.
+9. **Bericht** als kurze Liste, er prüft danach: umbenannt, Preise alt → neu, geänderte Beschreibungen,
+   neu, entfernt, verschoben, nebenbei geändert, offen.
 
 ## Events (Tohru)
 
