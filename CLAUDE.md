@@ -105,11 +105,18 @@ alle Schritte ohne Rückfrage durchziehen, am Ende committen und berichten.
    - `git diff` zeigt nur den Menüblock, das PDF und die Stellen aus Schritt 6.
    - Beide Seiten im Browser unter `#menu`: `python3 -m http.server`, zweite Fassung unter
      `/schreiberei-en.html` bzw. `/tohru-de.html`.
-8. **Committen, ohne zu fragen** (Smail, 2026-12-04: „eine File kommt rein, du updatest alles und commitest").
-   Gilt nur für Karten-PDFs. Auf dem Branch, `feat: Bar Tatar menu <Datum>` bzw. `feat: Tohru menu <Datum>`.
-   Push und Merge nach `main` (= live) erst auf sein Wort.
-9. **Bericht** als kurze Liste, er prüft danach: umbenannt, Preise alt → neu, geänderte Beschreibungen,
-   neu, entfernt, verschoben, nebenbei geändert, offen.
+8. **Committen und shippen, ohne zu fragen** (Smail, 2026-12-04: „eine File kommt rein, du updatest alles und
+   commitest"; 2026-12-16: Ship gehört dazu). Gilt nur für Karten-PDFs.
+   - Commit auf dem Branch: `feat: Bar Tatar menu <Datum>` bzw. `feat: Tohru menu <Datum>`.
+   - Direkt vor dem Push `git fetch` und auf `origin/main` rebasen (andere Sitzungen shippen parallel).
+     `git log origin/main..HEAD` zeigt nur die Karten-Commits.
+   - `git push origin HEAD:main`. Nach ca. 30 s live prüfen: `curl` (mit `?nc=$RANDOM`) auf beide Sprachseiten
+     zeigt die neuen Preise und Gerichte, `pdfinfo` des Live-PDFs den neuen Titel.
+   - **Anhalten und fragen statt shippen**, wenn eine Zahl nicht sicher lesbar ist, das Restaurant unklar ist,
+     der Rebase Konflikte hat oder `git diff` mehr zeigt als Menüblock, PDF und die Stellen aus Schritt 6.
+   - Kurzweg: Stimmen Gerichte und Preise schon mit der Seite überein, nur das PDF tauschen (Schritt 5) und shippen.
+9. **Bericht** als kurze Liste, er prüft danach: live seit `<commit>`, umbenannt, Preise alt → neu,
+   geänderte Beschreibungen, neu, entfernt, verschoben, nebenbei geändert, offen.
 
 ## Events (Tohru)
 
